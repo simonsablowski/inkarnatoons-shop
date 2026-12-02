@@ -2,6 +2,7 @@
 // Sortierung und Filtern. Der Zustand steht in der Adresse.
 import { start, api, t, loc, lang, config, productCard, worldOf, worldTitle, brandName, esc } from "./shop.js";
 import { mountPlayer, mountSupport } from "./film.js";
+import { mountPoses } from "./poses.js";
 
 const form = document.querySelector("#filters");
 const grid = document.querySelector("#grid");
@@ -30,27 +31,6 @@ function worldTile(w) {
     <span class="small">${w.product_count ? t(w.product_count === 1 ? "world.itemsOne" : "world.items", { n: w.product_count }) : t("world.soon")}</span></div>
   </a>`;
 }
-
-// Vier Posen in den Ecken der Startseite. Die Trefferfläche (links, oben, Breite, Höhe in Prozent)
-// liegt nur auf der Figur; darüber erscheint die Fassung mit dem handgeschriebenen Satz.
-const POSES = [
-  ["ol", [0.6, 0.6, 77.6, 98.9]],
-  ["or", [32.2, 0.6, 67.1, 98.7]],
-  ["ul", [0.6, 0.6, 55.1, 98.8]],
-  ["ur", [0.8, 0.7, 98.4, 98.6]],
-];
-
-function poses() {
-  return `<div class="poses" aria-hidden="true">${POSES.map(([k, [x, y, w, h]]) => `<div class="pose pose-${k}">
-    <img src="/img/posen/mm-${k}-1.webp" alt="">
-    <span class="hit" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%"></span>
-    <img class="say" src="/img/posen/mm-${k}-2.webp" alt="">
-  </div>`).join("")}</div>`;
-}
-
-// Die oberen Posen beginnen schon neben der Kopfzeile, dafür braucht das Stylesheet ihre Höhe.
-new ResizeObserver(([entry]) => document.documentElement.style.setProperty("--header-h", `${entry.target.offsetHeight}px`))
-  .observe(document.querySelector("#site-header"));
 
 // Kasten für die freiwillige Unterstützung, steht auf jeder Weltseite unten in der rechten Spalte
 const SUPPORT = `<div class="support" id="support"></div>`;
@@ -89,7 +69,6 @@ function renderHero(s) {
   if (key === heroKey) return;
   heroKey = key;
   document.body.dataset.world = world?.slug || "";
-  document.body.classList.toggle("home-poses", !world);
   if (world && world.slug === config().film.world) {
     // Judas & Jesus: Titelkarte und daneben der Film zum Ansehen
     hero.innerHTML = `<section class="hero with-film"><div class="wrap">
@@ -114,8 +93,9 @@ function renderHero(s) {
     hero.innerHTML = `<section class="pagehead home"><div class="wrap">
       <h1 class="sr-only">${esc(brandName())}</h1>
       <div class="worlds">${config().worlds.map(worldTile).join("")}</div>
-    </div>${poses()}</section>`;
+    </div></section>`;
   }
+  mountPoses(hero.querySelector("section"));
   const support = hero.querySelector("#support");
   if (support) mountSupport(support, Boolean(hero.querySelector("#player")), world?.slug);
 }

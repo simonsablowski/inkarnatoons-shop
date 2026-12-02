@@ -256,25 +256,28 @@ td .stock-input { width: 74px; height: 36px; padding: 0 8px; }
 .world-tile h3 { margin: 0 0 4px; }
 .world-tile p { margin: 0 0 4px; font-size: 1rem; white-space: pre-line; }
 
-/* Vier Posen von Maria Magdalena rahmen die Startseite ein. Sie hängen an den Fensterrändern und
-   wachsen mit der Breite; Kopfzeile und Kacheln lassen ihnen links und rechts Platz.
-   Unter 1200 px reicht der Platz nicht, dort fehlen sie. */
-.poses { display: none; }
+/* Vier Posen von Maria Magdalena rahmen den schwarzen Bereich oben auf jeder Seite ein. Sie hängen an den
+   Fensterrändern und wachsen mit der Breite; Kopfzeile und Inhalt des Bereichs lassen ihnen Platz.
+   Unter 1200 px reicht der Platz nicht, dort fehlen sie samt dem zusätzlichen Band. */
+.poses, .pagehead.band-only { display: none; }
 @media (min-width: 1200px) {
-  .home-poses { --pose: clamp(186px, 15.5vw, 330px); }
-  .home-poses .topbar-inner, .home-poses .pagehead.home .wrap { width: min(1180px, 100% - 2 * var(--pose)); }
-  .home-poses .worlds { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
-  /* Mindesthöhe: obere und untere Pose übereinander (links zusammen 1,89 × --pose) dürfen sich nicht überdecken */
-  .home-poses .pagehead.home { position: relative; min-height: calc(var(--pose) * 1.92 - var(--header-h, 64px)); }
+  .has-poses { --pose: clamp(186px, 15.5vw, 330px); }
+  .has-poses.poses-band { --pose: clamp(186px, 15.5vw, 225px); }
+  .has-poses .topbar-inner, .has-poses .pose-stage > .wrap { width: min(1180px, 100% - 1.8 * var(--pose)); }
+  .has-poses .worlds { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+  /* Mindesthöhe: obere und untere Pose übereinander dürfen sich nicht überdecken (rund 350 px bei --pose 225) */
+  .has-poses .pose-stage { position: relative; min-height: calc(var(--pose) * 1.84 - var(--header-h, 64px)); }
+  .has-poses.poses-band .pose-stage { display: flex; align-items: center; }
+  .pagehead.band-only { display: block; padding: 0; }
   .poses { display: block; }
   .pose { position: absolute; z-index: 21; pointer-events: none; }
   .pose img { display: block; width: 100%; }
   .pose .hit { position: absolute; pointer-events: auto; }
   .pose .say { position: absolute; inset: 0; opacity: 0; }
   .pose .hit:hover + .say { opacity: 1; }
-  .pose-ol { left: calc(var(--pose) * .17); top: calc(var(--pose) * .09 - var(--header-h, 64px)); width: calc(var(--pose) * .827); }
-  .pose-or { right: calc(var(--pose) * .16); top: calc(var(--pose) * .085 - var(--header-h, 64px)); width: calc(var(--pose) * .8); }
-  .pose-ul { left: calc(var(--pose) * .17); bottom: calc(var(--pose) * .08); width: calc(var(--pose) * .827); }
+  .pose-ol { left: calc(var(--pose) * .17); top: calc(var(--pose) * .09 - var(--header-h, 64px)); width: calc(var(--pose) * .591); }
+  .pose-or { right: calc(var(--pose) * .16); top: calc(var(--pose) * .06 - var(--header-h, 64px)); width: calc(var(--pose) * .654); }
+  .pose-ul { left: calc(var(--pose) * .17); bottom: calc(var(--pose) * .08); width: calc(var(--pose) * .704); }
   .pose-ur { right: calc(var(--pose) * .16); bottom: calc(var(--pose) * .11); width: calc(var(--pose) * .634); }
 }
 

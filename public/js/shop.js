@@ -1,4 +1,6 @@
 // Gemeinsame Bausteine aller Seiten: Sprache, API-Aufrufe, Warenkorb, Wunschliste, Kopf- und Fußzeile
+import { mountPageBand } from "./poses.js";
+
 export const LANGS = ["de", "en"];
 let dict = {};
 let current = "de";
@@ -181,12 +183,14 @@ function updateCounts() {
 const AGE_KEY = "jj-age-ok";
 const gateExempt = () => document.documentElement.hasAttribute("data-no-age-gate");
 
-function ageConfirmed() {
+// Hat die Person in diesem Browser bestätigt (oder gibt es keine Abfrage)?
+function ageAnswered() {
   const gate = shopConfig.ageGate;
-  if (!gate?.enabled || gateExempt()) return true;
+  if (!gate?.enabled) return true;
   const saved = readJson(AGE_KEY, null);
   return Boolean(saved && saved.minAge >= gate.minAge && Date.now() - saved.at < gate.rememberDays * 86400000);
 }
+const ageConfirmed = () => gateExempt() || ageAnswered();
 
 function showAgeGate(onConfirm) {
   const gate = shopConfig.ageGate;
@@ -255,8 +259,10 @@ export async function start(render) {
     document.documentElement.lang = current;
     renderShell();
     applyStatic();
-    if (!ageConfirmed()) return showAgeGate(() => render?.());
+    if (!ageConfirmed()) return showAgeGate(() => { mountPageBand(); render?.(); });
     document.documentElement.classList.add("age-ok");
+    // Auf der Rechtsseite ohne Abfrage zeigen sich die Posen nur, wenn das Alter schon bestätigt wurde
+    if (ageAnswered()) mountPageBand();
     await render?.();
   }
   document.addEventListener("click", (e) => {
