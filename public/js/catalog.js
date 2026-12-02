@@ -52,6 +52,25 @@ function poses() {
 new ResizeObserver(([entry]) => document.documentElement.style.setProperty("--header-h", `${entry.target.offsetHeight}px`))
   .observe(document.querySelector("#site-header"));
 
+// Rechte Spalte mit Player und Unterstützung
+const filmColumn = () => `<div class="hero-film" id="film">
+        <h2>${t("film.heading")}</h2>
+        <div class="versions" id="versions" role="group" aria-label="${esc(t("film.versions"))}" hidden></div>
+        <div class="player" id="player"></div>
+        <p class="film-note" id="film-note"></p>
+        <div class="support" id="support"></div>
+      </div>`;
+
+// Übrige Welten: gleiche Aufteilung wie bei Judas & Jesus, links die Kachel, rechts Film oder Cover
+const tileHero = (world, right) => `<section class="hero with-film with-tile"><div class="wrap">
+      <div class="hero-title">
+        <h1 class="sr-only">${esc(world.name)}</h1>
+        ${world.title_image || world.image ? `<img src="${esc(world.title_image || world.image)}" alt="">` : `<h2>${esc(world.name)}</h2>`}
+        <p>${esc(loc(world, "tagline"))}</p>
+      </div>
+      ${right}
+    </div></section>`;
+
 // Kopfbereich: Startseite zeigt die Themenwelten, eine Welt zeigt ihren eigenen Titel.
 // Er wird nur neu aufgebaut, wenn Welt oder Sprache wechseln, damit ein laufender Film
 // beim Filtern der Artikel nicht abbricht.
@@ -76,26 +95,19 @@ function renderHero(s) {
         ${world.title_image || world.image ? `<img src="${esc(world.title_image || world.image)}" alt="${esc(world.name)}">` : `<img class="titelkarte" src="/img/titelkarte.jpg" alt="${esc(world.name)}" width="1400" height="1220">`}
         <p>${t("hero.line")}</p>
       </div>
-      <div class="hero-film" id="film">
-        <h2>${t("film.heading")}</h2>
-        <div class="versions" id="versions" role="group" aria-label="${esc(t("film.versions"))}" hidden></div>
-        <div class="player" id="player"></div>
-        <p class="film-note" id="film-note"></p>
-        <div class="support" id="support"></div>
-      </div>
+      ${filmColumn()}
     </div></section>`;
     mountPlayer(document.querySelector("#player"), document.querySelector("#film-note"), document.querySelector("#versions"));
     mountSupport(document.querySelector("#support"));
+  } else if (world && config().films?.[world.slug]?.versions.length) {
+    const film = config().films[world.slug];
+    hero.innerHTML = tileHero(world, filmColumn());
+    const player = document.querySelector("#player");
+    if (film.aspect) player.style.aspectRatio = film.aspect;
+    mountPlayer(player, document.querySelector("#film-note"), document.querySelector("#versions"), film.versions);
+    mountSupport(document.querySelector("#support"));
   } else if (world && config().covers?.[world.slug]) {
-    // Übrige Welten: gleiche Aufteilung wie beim Film, links die Kachel, rechts das Cover
-    hero.innerHTML = `<section class="hero with-film with-cover"><div class="wrap">
-      <div class="hero-title">
-        <h1 class="sr-only">${esc(world.name)}</h1>
-        ${world.title_image || world.image ? `<img src="${esc(world.title_image || world.image)}" alt="">` : `<h2>${esc(world.name)}</h2>`}
-        <p>${esc(loc(world, "tagline"))}</p>
-      </div>
-      <div class="hero-cover"><img src="${esc(config().covers[world.slug])}" alt="${esc(world.name)}"></div>
-    </div></section>`;
+    hero.innerHTML = tileHero(world, `<div class="hero-cover"><img src="${esc(config().covers[world.slug])}" alt="${esc(world.name)}"></div>`);
   } else if (world) {
     hero.innerHTML =`<section class="pagehead"><div class="wrap">${worldTitle(world)}<p>${esc(loc(world, "tagline"))}</p></div></section>`;
   } else {

@@ -3,6 +3,10 @@ import { config, COUNTRIES } from "../_lib/config.js";
 import { listCategories, listWorlds } from "../_lib/catalog.js";
 import { json } from "../_lib/http.js";
 
+// Nur was die Oberfläche braucht: ausgeblendete Fassungen und die Quellen auf dem Rechner bleiben weg
+const publicVersions = (list) => (list || []).filter((v) => !v.hidden).map((v) => ({ id: v.id, title_de: v.title_de, title_en: v.title_en || v.title_de, note_de: v.note_de || "", note_en: v.note_en || "", src: v.src, poster: v.poster || "" }));
+const otherFilms = Object.fromEntries(Object.entries(config.films || {}).filter(([k]) => !k.startsWith("_")).map(([world, f]) => [world, { aspect: f.aspect || "", versions: publicVersions(f.versions) }]));
+
 export async function onRequestGet({ env }) {
   return json({
     ok: true,
@@ -11,8 +15,9 @@ export async function onRequestGet({ env }) {
     ageGate: { enabled: config.ageGate?.enabled === true, minAge: config.ageGate?.minAge || 16, rememberDays: config.ageGate?.rememberDays || 30, exitUrl: config.ageGate?.exitUrl || "" },
     film: {
       world: config.film.world, provider: config.film.provider, id: config.film.id,
-      versions: (config.film.versions || []).filter((v) => !v.hidden).map((v) => ({ id: v.id, title_de: v.title_de, title_en: v.title_en || v.title_de, note_de: v.note_de || "", note_en: v.note_en || "", src: v.src, poster: v.poster || "" })),
+      versions: publicVersions(config.film.versions),
     },
+    films: otherFilms,
     covers: config.covers || {},
     kofi: { name: config.kofi?.name || "", show: config.kofi?.show !== false },
     worlds: await listWorlds(env.DB),

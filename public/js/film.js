@@ -1,4 +1,4 @@
-// Filmplayer für die Übersichtsseite von Judas & Jesus. Die Videoquelle steht in shop.config.json unter "film".
+// Filmplayer für die Seiten der Themenwelten. Die Videoquellen stehen in shop.config.json unter "film" (Judas & Jesus) und "films".
 // Videos von YouTube oder Vimeo werden erst nach einem Klick geladen, vorher fließen keine Daten dorthin.
 import { t, loc, config, esc } from "./shop.js";
 
@@ -31,9 +31,10 @@ function mountVersions(player, note, picker, versions) {
   show(false);
 }
 
-export function mountPlayer(player, note, picker) {
+export function mountPlayer(player, note, picker, versions) {
   const film = config().film;
-  if (film.versions?.length && picker) return mountVersions(player, note, picker, film.versions);
+  const list = versions || film.versions;
+  if (list?.length && picker) return mountVersions(player, note, picker, list);
   if (picker) picker.hidden = true;
   note.textContent = film.id ? t("film.note") : "";
   if (!film.id) {

@@ -66,8 +66,17 @@
   "covers": {
     "_hinweis": "Cover rechts neben der Kachel auf der Seite einer Themenwelt, je Welt (slug) ein Bild unter public/. Die Welt mit Film braucht keins.",
     "wild-wolf": "/img/cover/wild-wolf.webp",
-    "schwarzer-peter": "/img/cover/schwarzer-peter.webp",
-    "king-of-fools": "/img/cover/king-of-fools.webp"
+    "schwarzer-peter": "/img/cover/schwarzer-peter.webp"
+  },
+  "films": {
+    "_hinweis": "Filme weiterer Themenwelten, je Welt (slug). aspect: Seitenverhältnis des Players. versions wie unter film.",
+    "king-of-fools": {
+      "aspect": "636 / 480",
+      "versions": [
+        { "id": "king-of-fools", "title_de": "Film", "title_en": "Film", "note_de": "Der fertige Film in voller Länge.", "note_en": "The finished film, full length.",
+          "src": "/media/film/king-of-fools.mp4", "poster": "/img/film/king-of-fools.jpg", "upload": "import/film/king-of-fools.mp4" }
+      ]
+    }
   },
   "kofi": {
     "_hinweis": "name: Name der Ko-fi-Seite (ko-fi.com/NAME). Leer = der Button erscheint als Platzhalter ohne Link. show: false blendet den Bereich ganz aus.",

@@ -137,7 +137,8 @@ async function call(base, token, method, query, body) {
   }
 }
 
-const versions = (config.film?.versions || []).filter((v) => v.upload && v.src?.startsWith("/media/") && (!option("only") || v.id === option("only")));
+const all = [...(config.film?.versions || []), ...Object.values(config.films || {}).flatMap((f) => f.versions || [])];
+const versions = all.filter((v) => v.upload && v.src?.startsWith("/media/") && (!option("only") || v.id === option("only")));
 if (!versions.length) { console.error("Keine passende Fassung mit \"upload\" in shop.config.json gefunden."); process.exit(1); }
 
 const { base, token } = await connect();
