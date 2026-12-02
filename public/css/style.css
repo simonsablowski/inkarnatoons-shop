@@ -249,11 +249,6 @@ td .stock-input { width: 74px; height: 36px; padding: 0 8px; }
 .world-tile.no-image .pic { aspect-ratio: 1; border: 2px solid var(--white); display: grid; place-items: center; }
 .world-tile:hover .pic { outline: 3px solid var(--white); outline-offset: 3px; }
 .world-tile .world-name { font-weight: 700; font-size: 1.5rem; line-height: 1.2; text-align: center; padding: 0 12px; }
-/* Einzelne Figur: gespiegelt, links neben der Kachel am unteren Rand. Nur ein kleines Stück ragt in die Kachel.
-   Auf schmalen Bildschirmen rücken die Kacheln dafür etwas nach rechts. */
-.world-tile .figure { position: absolute; right: 93%; bottom: -9%; width: 40%; max-width: none; transform: scaleX(-1); pointer-events: none; }
-.world-tile.has-figure .body { padding-left: 8%; }
-@media (max-width: 1400px) { .worlds:has(.has-figure) { padding-left: clamp(60px, 20vw, 96px); } }
 .world-tile .body { padding: 14px 0 0; }
 .world-tile .body .lettering { max-height: 64px; margin-bottom: 6px; }
 .world-tile h3 { margin: 0 0 4px; }
@@ -274,8 +269,8 @@ td .stock-input { width: 74px; height: 36px; padding: 0 8px; }
   .pose .hit { position: absolute; pointer-events: auto; }
   .pose .say { position: absolute; inset: 0; opacity: 0; }
   .pose .hit:hover + .say { opacity: 1; }
-  .pose-ol { left: 0; top: calc(var(--pose) * .085 - var(--header-h, 64px)); width: calc(var(--pose) * .8); }
-  .pose-or { right: 0; top: calc(var(--pose) * .09 - var(--header-h, 64px)); width: calc(var(--pose) * .827); }
+  .pose-ol { left: calc(var(--pose) * .17); top: calc(var(--pose) * .09 - var(--header-h, 64px)); width: calc(var(--pose) * .827); }
+  .pose-or { right: calc(var(--pose) * .16); top: calc(var(--pose) * .085 - var(--header-h, 64px)); width: calc(var(--pose) * .8); }
   .pose-ul { left: calc(var(--pose) * .17); bottom: calc(var(--pose) * .08); width: calc(var(--pose) * .827); }
   .pose-ur { right: calc(var(--pose) * .16); bottom: calc(var(--pose) * .11); width: calc(var(--pose) * .634); }
 }

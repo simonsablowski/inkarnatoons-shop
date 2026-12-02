@@ -235,11 +235,10 @@ function arrows(kind, slug, i, n) {
     <button type="button" class="btn secondary small-btn" data-move="${kind}" data-slug="${esc(slug)}" data-dir="1" aria-label="nach unten" ${i === n - 1 ? "disabled" : ""}>↓</button>`;
 }
 
-// Die drei Bilder einer Themenwelt. Sie stehen im Shop auf Schwarz, deshalb ist auch die Vorschau schwarz.
+// Die Bilder einer Themenwelt. Sie stehen im Shop auf Schwarz, deshalb ist auch die Vorschau schwarz.
 const WORLD_SLOTS = [
   { kind: "tile", field: "image", label: "Kachel", hint: "Bild auf der Startseite" },
   { kind: "title", field: "title_image", label: "Schriftzug", hint: "gezeichneter Titel, ersetzt den Namen als Text" },
-  { kind: "figure", field: "figure_image", label: "Figur", hint: "steht gespiegelt links neben der Kachel, am besten PNG ohne Hintergrund" },
 ];
 function worldSlot(w, s) {
   const src = w[s.field];

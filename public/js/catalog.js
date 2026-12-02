@@ -24,9 +24,8 @@ function readForm() {
 
 function worldTile(w) {
   const pic = w.image ? `<img src="${esc(w.image)}" alt="" loading="lazy">` : `<span class="world-name">${esc(w.name)}</span>`;
-  const figure = w.figure_image ? `<img class="figure" src="${esc(w.figure_image)}" alt="" loading="lazy">` : "";
-  return `<a class="world-tile${w.image ? "" : " no-image"}${w.figure_image ? " has-figure" : ""}" href="/?world=${w.slug}">
-    <div class="pic">${pic}${figure}</div>
+  return `<a class="world-tile${w.image ? "" : " no-image"}" href="/?world=${w.slug}">
+    <div class="pic">${pic}</div>
     <div class="body">${w.image && !w.title_image ? `<h3 class="sr-only">${esc(w.name)}</h3>` : worldTitle(w, "h3")}<p>${esc(loc(w, "tagline"))}</p>
     <span class="small">${w.product_count ? t(w.product_count === 1 ? "world.itemsOne" : "world.items", { n: w.product_count }) : t("world.soon")}</span></div>
   </a>`;
@@ -35,8 +34,8 @@ function worldTile(w) {
 // Vier Posen in den Ecken der Startseite. Die Trefferfläche (links, oben, Breite, Höhe in Prozent)
 // liegt nur auf der Figur; darüber erscheint die Fassung mit dem handgeschriebenen Satz.
 const POSES = [
-  ["ol", [32.2, 0.6, 67.1, 98.7]],
-  ["or", [0.6, 0.6, 77.6, 98.9]],
+  ["ol", [0.6, 0.6, 77.6, 98.9]],
+  ["or", [32.2, 0.6, 67.1, 98.7]],
   ["ul", [0.6, 0.6, 55.1, 98.8]],
   ["ur", [0.8, 0.7, 98.4, 98.6]],
 ];
