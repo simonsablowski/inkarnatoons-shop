@@ -10,6 +10,8 @@
 //   --replace-images          bei schon vorhandenen Produkten die Bilder ersetzen (sonst werden nur Produkte ohne Bilder bestückt)
 //   --delete-others     Produkte löschen, die nicht in der Liste stehen (z. B. die Platzhalter)
 //
+// Mit der Spalte „Adresse“ behält ein umbenanntes Produkt seine bisherige Adresse.
+//
 // Die Einstellungen (Tabelle, Blattname, Bilderordner) stehen in shop.config.json unter "import".
 import { readFileSync, existsSync, readdirSync, statSync } from "node:fs";
 import { fileURLToPath } from "node:url";
@@ -85,19 +87,19 @@ export function parseVariants(raw) {
 }
 
 // Motive, die nie in den Shop kommen (siehe CLAUDE.md, „Feste Regeln“): nach Bildname oder Adresse des Produkts.
-const BLOCKED_IMAGES = new Set(["mm_01", "mm_02", "jj_bg_10"]);
-const BLOCKED_SLUGS = new Set(["mm-snapshot-toilet", "mm-wanna-be-cool", "ruff-sketch-judas-room"]);
+const BLOCKED_IMAGES = new Set(["mm_01", "mm_02", "jj_bg_10", "jj_design_11", "jj_design_18", "jj_design_19", "jj_gag_03", "jj_gag_12"]);
+const BLOCKED_SLUGS = new Set(["mm-snapshot-toilet", "mm-wanna-be-cool", "ruff-sketch-judas-room", "children-lineup", "early-jesus-and-sheep-sketch", "early-jesus-turnaround", "ruff-sketch-postcard", "ruff-sketch-magdalene-sheepriding"]);
 
 // Produktarten der Vorlage und die Kategorien, die es im Shop dafür schon gibt
 const KIND_TO_CATEGORY = {
   "dvd / film": "film", "originalzeichnung": "originale", "original concept art": "originale", "original production drawing": "originale", "t-shirt": "shirts", "spiel": "spiele",
-  "poster / druck": "poster", "postkarten": "postkarten", "buch / heft": "buecher", "sonstiges": "sonstiges",
+  "poster / druck": "poster", "a4 print": "poster", "print": "poster", "postkarten": "postkarten", "buch / heft": "buecher", "sonstiges": "sonstiges",
 };
 const COLUMNS = {
   world: "themenwelt", kind: "produktart", name_de: "name (deutsch)", name_en: "name (englisch)",
   desc_de: "beschreibung (deutsch)", desc_en: "beschreibung (englisch)", price: "preis", weight: "gewicht",
   unique: "einzelst", stock: "stückzahl", variants: "varianten", sku: "artikelnummer", images: "bilddateien",
-  launch: "zum start", notes: "anmerkungen",
+  launch: "zum start", notes: "anmerkungen", slug: "adresse",
 };
 
 // ---------- Liste lesen ----------
@@ -146,7 +148,8 @@ function readProducts(text) {
     // Name und Beschreibung dürfen nur in einer Sprache vorliegen, dann gilt dieser Text für beide.
     // Die Adresse des Produkts richtet sich nach dem englischen Namen, sonst nach dem deutschen.
     p.title = p.name_en || p.name_de;
-    p.slug = slugify(p.title);
+    // Die Spalte „Adresse“ hält die Adresse eines Produkts fest, wenn sich sein Name ändert
+    p.slug = slugify(get(row, "slug") || p.title);
     if (!p.title) p.errors.push("Name fehlt");
     if (!p.world) p.errors.push("Themenwelt fehlt");
     if (!p.kind) p.errors.push("Produktart fehlt");
