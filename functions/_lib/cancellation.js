@@ -19,6 +19,7 @@ const SECTIONS = [
         ],
       },
       { p: `Um Ihr Widerrufsrecht auszuüben, müssen Sie uns (${SELLER_LINE}) mittels einer eindeutigen Erklärung (zum Beispiel per Brief oder E-Mail) über Ihren Entschluss informieren, diesen Vertrag zu widerrufen. Sie können dafür das untenstehende Muster-Widerrufsformular verwenden, das jedoch nicht vorgeschrieben ist.` },
+      { p: "Sie können Ihr Widerrufsrecht auch online unter https://shop.inkarnatoons.com/widerruf ausüben. Wenn Sie diese Online-Funktion nutzen, übermitteln wir Ihnen unverzüglich auf einem dauerhaften Datenträger (zum Beispiel per E-Mail) eine Eingangsbestätigung mit dem Inhalt Ihrer Widerrufserklärung sowie Datum und Uhrzeit ihres Eingangs." },
       { p: "Zur Wahrung der Widerrufsfrist reicht es aus, dass Sie die Mitteilung über die Ausübung des Widerrufsrechts vor Ablauf der Widerrufsfrist absenden." },
     ],
   },

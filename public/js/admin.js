@@ -192,10 +192,11 @@ function address(o) {
 }
 
 async function loadOrders() {
-  const { orders } = await api(`/api/admin/orders${$("#show-all").checked ? "?all=1" : ""}`);
+  const { orders, withdrawals = [] } = await api(`/api/admin/orders${$("#show-all").checked ? "?all=1" : ""}`);
+  $("#withdrawals").innerHTML = withdrawals.length ? `<h3>Widerrufe</h3><ul>${withdrawals.map((w) => `<li><strong>${dateTime(w.created_at)}</strong> · ${esc(w.name)} · ${esc(w.order_ref)} · <a href="mailto:${esc(w.email)}">${esc(w.email)}</a>${w.details ? `<br><span class="small">${esc(w.details)}</span>` : ""}${w.mail_sent ? "" : `<br><strong>Eingangsbestätigung nicht verschickt, bitte von Hand bestätigen.</strong>`}</li>`).join("")}</ul>` : "";
   $("#order-rows").innerHTML = orders.map((o) => `<tr>
       <td><strong>${esc(o.id)}</strong>${o.invoice_number ? `<br><span class="small">${esc(o.invoice_number)}</span>` : ""}</td>
-      <td><span class="status ${o.status}">${STATUS[o.status] || o.status}</span>${o.tracking ? `<br><span class="small">${esc(o.tracking)}</span>` : ""}${o.note ? `<br><span class="small">${esc(o.note)}</span>` : ""}</td>
+      <td><span class="status ${o.status}">${STATUS[o.status] || o.status}</span>${withdrawals.filter((w) => w.order_id === o.id).map((w) => `<br><strong>Widerruf vom ${dateTime(w.created_at)}</strong>`).join("")}${o.tracking ? `<br><span class="small">${esc(o.tracking)}</span>` : ""}${o.note ? `<br><span class="small">${esc(o.note)}</span>` : ""}</td>
       <td>${dateTime(o.created_at)}</td>
       <td>${o.items.map((i) => `${i.quantity} × ${esc(i.name)}${i.variant_label ? ` (${esc(i.variant_label)})` : ""}${i.sku ? ` <span class="small">${esc(i.sku)}</span>` : ""}`).join("<br>")}<br><span class="small">${o.weight_g} g inkl. Verpackung</span>${o.fursona ? `<br><strong>Fursona: ${esc(o.fursona)}</strong>` : ""}</td>
       <td>${address(o)}</td>

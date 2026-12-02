@@ -15,5 +15,6 @@ export async function onRequestGet({ request, env }) {
     .all();
   const byOrder = new Map();
   for (const i of items) (byOrder.get(i.order_id) || byOrder.set(i.order_id, []).get(i.order_id)).push(i);
-  return json({ ok: true, orders: orders.map((o) => ({ ...o, token: undefined, items: byOrder.get(o.id) || [] })) });
+  const { results: withdrawals } = await env.DB.prepare(`SELECT * FROM withdrawals ORDER BY created_at DESC LIMIT 100`).all();
+  return json({ ok: true, withdrawals, orders: orders.map((o) => ({ ...o, token: undefined, items: byOrder.get(o.id) || [] })) });
 }

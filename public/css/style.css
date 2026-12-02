@@ -281,6 +281,13 @@ td .stock-input { width: 74px; height: 36px; padding: 0 8px; }
   .pose-ur { right: calc(var(--pose) * .16); bottom: calc(var(--pose) * .11); width: calc(var(--pose) * .634); }
 }
 
+/* Widerrufsfunktion: in der Fußzeile jeder Seite hervorgehoben */
+.footer .withdraw-link { border: var(--line); padding: 8px 14px; font-weight: 700; text-decoration: none; }
+.withdraw-form { display: grid; gap: 18px; max-width: 620px; }
+.withdraw-form input, .withdraw-form textarea { width: 100%; }
+.withdraw-form small { display: block; margin-top: 4px; }
+.withdraw-form .btn { justify-self: start; }
+
 /* Filmplayer */
 .player { position: relative; aspect-ratio: 16 / 9; background: var(--black); border: var(--line); overflow: hidden; margin: 0 0 10px; }
 .player iframe, .player video, .player .poster { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }

@@ -156,6 +156,7 @@ function renderShell() {
     footer.innerHTML = `<div class="wrap footer-inner">
       <p>${t("footer.claim")}</p>
       <nav>
+        <a class="withdraw-link" href="/widerruf.html">${t("footer.withdraw")}</a>
         <a href="/legal.html#versand">${t("footer.shipping")}</a>
         <a href="/legal.html#agb">${t("footer.terms")}</a>
         <a href="/legal.html#datenschutz">${t("footer.privacy")}</a>

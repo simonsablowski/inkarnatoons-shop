@@ -120,3 +120,42 @@ export function sendShopNotification(env, order) {
     <p style="margin:24px 0"><a href="${env.PUBLIC_URL}/admin.html" style="display:inline-block;background:${RED};color:#ffffff;padding:12px 20px;font-weight:bold;text-decoration:none">Zur Verwaltung</a></p>`);
   return send(env, { to: env.SHOP_EMAIL, subject: `Neue Bestellung ${order.id}`, html, replyTo: order.email });
 }
+
+// ---------- Widerrufsfunktion (§ 356a BGB) ----------
+const W = {
+  de: {
+    subject: "Eingangsbestätigung deines Widerrufs", intro: "wir bestätigen, dass deine folgende Widerrufserklärung bei uns eingegangen ist:",
+    statement: "Hiermit widerrufe ich den Vertrag.", name: "Name", order: "Bestellung", email: "E-Mail", details: "Betrifft", received: "Eingegangen am",
+    next: "Wir prüfen den Widerruf und melden uns bei dir. Bitte sende die Ware innerhalb von vierzehn Tagen zurück. Bei Fragen antworte einfach auf diese E-Mail.",
+  },
+  en: {
+    subject: "Confirmation of receipt of your withdrawal", intro: "we confirm that we have received the following declaration of withdrawal:",
+    statement: "I hereby withdraw from the contract.", name: "Name", order: "Order", email: "Email", details: "Concerns", received: "Received on",
+    next: "We will check the withdrawal and get back to you. Please return the goods within fourteen days. If you have questions, reply to this email.",
+  },
+};
+const receivedAt = (iso, l) => new Intl.DateTimeFormat(l === "de" ? "de-DE" : "en-GB", { dateStyle: "long", timeStyle: "medium", timeZone: "Europe/Berlin" }).format(new Date(iso));
+
+function declaration(w, t, l) {
+  const rows = [[t.name, w.name], [t.order, w.order_ref], [t.email, w.email], ...(w.details ? [[t.details, w.details]] : []), [t.received, `${receivedAt(w.created_at, l)} (Europe/Berlin)`]];
+  return `<p><strong>${t.statement}</strong></p><p>${rows.map(([k, v]) => `<strong>${k}:</strong> ${e(v).replace(/\n/g, "<br>")}`).join("<br>")}</p>`;
+}
+
+export function sendWithdrawalReceipt(env, w) {
+  const l = w.language === "de" ? "de" : "en";
+  const t = W[l];
+  const html = layout(env, l, `<p>${e(T[l].hello(w.name))}</p><p>${t.intro}</p>${declaration(w, t, l)}<p>${t.next}</p>`);
+  return send(env, { to: w.email, subject: t.subject, html, replyTo: env.SHOP_EMAIL });
+}
+
+export function sendWithdrawalNotification(env, w) {
+  const t = W.de;
+  const hint = !w.order_id ? "Die Angabe passt zu keiner Bestellnummer, bitte von Hand zuordnen."
+    : w.ownOrder ? "" : "Achtung: Die E-Mail-Adresse weicht von der in der Bestellung ab.";
+  const html = layout(env, "de", `<p>Ein Widerruf ist eingegangen.</p>${declaration(w, t, "de")}
+    ${hint ? `<p><strong>${hint}</strong></p>` : ""}
+    ${w.mailSent ? "" : "<p><strong>Die Eingangsbestätigung konnte nicht verschickt werden. Bitte von Hand bestätigen.</strong></p>"}
+    <p>Bestellung, Bestand und Zahlung wurden nicht verändert. Erstattung in Stripe und Stornierung in der Verwaltung bitte von Hand.</p>
+    <p style="margin:24px 0"><a href="${env.PUBLIC_URL}/admin.html" style="display:inline-block;background:${RED};color:#ffffff;padding:12px 20px;font-weight:bold;text-decoration:none">Zur Verwaltung</a></p>`);
+  return send(env, { to: env.SHOP_EMAIL, subject: `Widerruf eingegangen: ${w.order_id || w.name}`, html, replyTo: w.email });
+}
