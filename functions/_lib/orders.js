@@ -102,10 +102,10 @@ export async function createOrder(db, o, lines) {
     db
       .prepare(
         `INSERT INTO orders (id, token, status, language, country, subtotal_cents, shipping_cents, total_cents,
-           currency, weight_g, shipping_zone, hold_expires_at)
-         VALUES (?1, ?2, 'pending_payment', ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11)`
+           currency, weight_g, shipping_zone, hold_expires_at, fursona)
+         VALUES (?1, ?2, 'pending_payment', ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12)`
       )
-      .bind(o.id, o.token, o.language, o.country, o.subtotalCents, o.shippingCents, o.totalCents, o.currency, o.weightG, o.zone, o.holdExpiresAt),
+      .bind(o.id, o.token, o.language, o.country, o.subtotalCents, o.shippingCents, o.totalCents, o.currency, o.weightG, o.zone, o.holdExpiresAt, o.fursona || null),
     ...lines.map((l) =>
       db
         .prepare(

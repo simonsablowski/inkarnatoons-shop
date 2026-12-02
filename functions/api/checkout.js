@@ -3,7 +3,7 @@
 import { parseItems, priceCart, reserveStock, createOrder, releaseOrder, releaseExpired, markPaid, newOrderId, newToken } from "../_lib/orders.js";
 import { config, isCountry, lang } from "../_lib/config.js";
 import { createCheckoutSession } from "../_lib/stripe.js";
-import { json, error } from "../_lib/http.js";
+import { json, error, clean } from "../_lib/http.js";
 
 export async function onRequestPost({ request, env }) {
   const body = await request.json().catch(() => ({}));
@@ -30,6 +30,7 @@ export async function onRequestPost({ request, env }) {
     id: newOrderId(), token: newToken(), language, country: body.country, currency: config.currency,
     subtotalCents: cart.subtotalCents, shippingCents: cart.shipping.cents, totalCents: cart.totalCents,
     weightG: cart.shipping.weightG, zone: cart.shipping.zone,
+    fursona: clean(body.fursona, 200).replace(/\s+/g, " ").slice(0, 40),
     holdExpiresAt: new Date((stripeExpires + 300) * 1000).toISOString().replace(/\.\d+Z$/, "Z"),
   };
   await createOrder(env.DB, order, cart.lines);

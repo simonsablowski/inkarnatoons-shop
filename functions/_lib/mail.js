@@ -27,7 +27,7 @@ const T = {
     shippedSubject: (id) => `Deine Bestellung ${id} ist unterwegs`,
     shippedIntro: "dein Paket ist auf dem Weg zu dir.",
     tracking: "Sendungsnummer",
-    order: "Bestellnummer", subtotal: "Zwischensumme", shipping: "Versand", total: "Gesamt", shipTo: "Lieferadresse",
+    order: "Bestellnummer", subtotal: "Zwischensumme", shipping: "Versand", total: "Gesamt", shipTo: "Lieferadresse", fursona: "Dein Fursona",
     customs: "Bei Lieferungen in Länder außerhalb der EU können Zölle und Einfuhrabgaben anfallen. Diese trägt die Empfängerin oder der Empfänger.",
     link: "Bestellübersicht ansehen", questions: "Bei Fragen antworte einfach auf diese E-Mail.",
   },
@@ -38,7 +38,7 @@ const T = {
     shippedSubject: (id) => `Your order ${id} is on its way`,
     shippedIntro: "your parcel is on its way to you.",
     tracking: "Tracking number",
-    order: "Order number", subtotal: "Subtotal", shipping: "Shipping", total: "Total", shipTo: "Delivery address",
+    order: "Order number", subtotal: "Subtotal", shipping: "Shipping", total: "Total", shipTo: "Delivery address", fursona: "Your fursona",
     customs: "For deliveries to countries outside the EU, customs duties and import taxes may apply. These are paid by the recipient.",
     link: "View order summary", questions: "If you have questions, reply to this email.",
   },
@@ -90,7 +90,7 @@ export function sendOrderConfirmation(env, order) {
   const t = T[l];
   const addr = addressLines(order).map(e).join("<br>");
   const html = layout(env, l, `<p>${e(t.hello(order.customer_name))}</p><p>${t.confirmIntro}</p>
-    <p><strong>${t.order}:</strong> ${e(order.id)}</p>
+    <p><strong>${t.order}:</strong> ${e(order.id)}${order.fursona ? `<br><strong>${t.fursona}:</strong> ${e(order.fursona)}` : ""}</p>
     ${itemsTable(order, t, l)}
     ${addr ? `<p><strong>${t.shipTo}</strong><br>${addr}</p>` : ""}
     ${order.shipping_zone === "de" || order.shipping_zone === "eu" ? "" : `<p style="font-size:13px">${t.customs}</p>`}
@@ -112,6 +112,7 @@ export function sendShopNotification(env, order) {
   const t = T.de;
   const addr = addressLines(order).map(e).join("<br>");
   const html = layout(env, "de", `<p>Neue bezahlte Bestellung <strong>${e(order.id)}</strong></p>
+    ${order.fursona ? `<p><strong>Fursona für den Gruß:</strong> ${e(order.fursona)}</p>` : ""}
     ${itemsTable(order, t, "de")}
     <p><strong>Lieferadresse</strong><br>${addr || "(fehlt)"}</p>
     <p>${e(order.email || "")}${order.phone ? `<br>${e(order.phone)}` : ""}</p>

@@ -1,7 +1,7 @@
-// Druckansicht für Rechnung und Adressaufkleber. Aufruf aus der Verwaltung:
-//   /print.html?order=JJ-ABC123&doc=invoice   oder   &doc=label
+// Druckansicht für Rechnung, Adressaufkleber und Packzettel. Aufruf aus der Verwaltung:
+//   /print.html?order=JJ-ABC123&doc=invoice   oder   &doc=label   oder   &doc=slip
 const params = new URLSearchParams(location.search);
-const kind = params.get("doc") === "label" ? "label" : "invoice";
+const kind = ["label", "slip"].includes(params.get("doc")) ? params.get("doc") : "invoice";
 let token = "";
 try { token = sessionStorage.getItem("jj-admin") || ""; } catch { /* egal */ }
 
@@ -102,6 +102,20 @@ function renderLabel({ order, seller, label }) {
   </article>`;
 }
 
+// Packzettel für Olaf und Claudia, mit dem Fursona für den persönlichen Gruß
+function renderSlip({ order }) {
+  document.title = `Packzettel ${order.id}`;
+  const style = document.createElement("style");
+  style.textContent = "@page { size: A5; margin: 0; }";
+  document.head.append(style);
+  return `<article class="slip">
+    <h1>Packzettel ${esc(order.id)}</h1>
+    ${order.fursona ? `<p class="fursona"><span>Gruß an das Fursona</span>${esc(order.fursona)}</p>` : "<p>Kein Fursona angegeben.</p>"}
+    <p>${esc(order.customer_name || "")}</p>
+    <ul>${order.items.map((i) => `<li>${i.quantity} × ${esc(i.name)}${i.variant_label ? ` (${esc(i.variant_label)})` : ""}</li>`).join("")}</ul>
+  </article>`;
+}
+
 async function main() {
   const doc = document.querySelector("#doc");
   try {
@@ -114,6 +128,9 @@ async function main() {
       document.head.append(style);
       doc.innerHTML = renderInvoice(data);
       document.querySelector("#hint").textContent = "Im Druckdialog „Als PDF speichern“ wählen, um die Rechnung als Datei abzulegen.";
+    } else if (kind === "slip") {
+      doc.innerHTML = renderSlip(data);
+      document.querySelector("#hint").textContent = "Packzettel im Format A5. Er kann dem Paket beiliegen oder beim Schreiben des Grußes helfen.";
     } else {
       doc.innerHTML = renderLabel(data);
       document.querySelector("#hint").textContent = `Etikett ${data.label.widthMm} × ${data.label.heightMm} mm. Im Druckdialog den Etikettendrucker und „Tatsächliche Größe“ wählen.`;

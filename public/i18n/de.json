@@ -56,6 +56,8 @@
   "cart.checkout": "Zahlungspflichtig bestellen",
   "cart.payInfo": "Du bezahlst im nächsten Schritt per Kreditkarte oder PayPal und gibst dort deine Lieferadresse an.",
   "cart.busy": "Einen Moment …",
+  "cart.fursona": "Dein Fursona (optional)",
+  "cart.fursonaHint": "Dann schreiben wir dir einen persönlichen Gruß ins Paket.",
   "cart.cancelled": "Die Zahlung wurde abgebrochen. Dein Warenkorb ist noch da.",
   "issue.unavailable": "Dieser Artikel ist nicht mehr erhältlich.",
   "issue.sold_out": "Dieser Artikel ist ausverkauft.",

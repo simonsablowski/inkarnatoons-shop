@@ -35,8 +35,14 @@ body { margin: 0; background: #d9d6cc; font-family: Helvetica, Arial, sans-serif
 .label .to .country { font-weight: 700; letter-spacing: .04em; margin-top: 1mm; }
 .label .ref { font-size: 7pt; text-align: right; color: #333; }
 
+/* Packzettel, A5 */
+.slip { width: 148mm; min-height: 200mm; margin: 20px auto; background: #fff; padding: 15mm; font-size: 11pt; line-height: 1.45; box-shadow: 0 2px 12px rgba(0,0,0,.25); overflow-wrap: anywhere; }
+.slip h1 { font-size: 15pt; margin: 0 0 8mm; }
+.slip .fursona { font-size: 24pt; font-weight: 700; border: 1.5pt solid #000; padding: 5mm; margin: 0 0 8mm; }
+.slip .fursona span { display: block; font-size: 9.5pt; font-weight: 400; }
+
 @media print {
   body { background: #fff; }
   .toolbar { display: none; }
-  .invoice, .label { margin: 0; box-shadow: none; }
+  .invoice, .label, .slip { margin: 0; box-shadow: none; }
 }

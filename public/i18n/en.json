@@ -56,6 +56,8 @@
   "cart.checkout": "Order with obligation to pay",
   "cart.payInfo": "In the next step you pay by credit card or PayPal and enter your delivery address.",
   "cart.busy": "One moment …",
+  "cart.fursona": "Your fursona (optional)",
+  "cart.fursonaHint": "We will add a personal greeting to your parcel.",
   "cart.cancelled": "The payment was cancelled. Your cart is still here.",
   "issue.unavailable": "This item is no longer available.",
   "issue.sold_out": "This item is sold out.",

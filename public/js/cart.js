@@ -7,7 +7,10 @@ let country = "";
 let quote = null;
 let notice = "";
 let accepted = false;
+let fursona = "";
 try { country = localStorage.getItem("jj-country") || ""; } catch { /* egal */ }
+// nur für diese Sitzung, damit die Angabe die Rückkehr von der Bezahlseite übersteht
+try { fursona = sessionStorage.getItem("jj-fursona") || ""; } catch { /* egal */ }
 
 function guessCountry() {
   const region = (navigator.language || "").split("-")[1]?.toUpperCase();
@@ -76,6 +79,10 @@ function render() {
         terms: `<a href="/legal.html#agb" target="_blank">${t("cart.termsLink")}</a>`,
         withdrawal: `<a href="/legal.html#widerruf" target="_blank">${t("cart.withdrawalLink")}</a>`,
       })}</span></label>
+      <label class="fursona"><span>${t("cart.fursona")}</span>
+        <input type="text" id="fursona" maxlength="40" autocomplete="off" value="${esc(fursona)}">
+        <small class="small">${t("cart.fursonaHint")}</small>
+      </label>
       <button type="button" class="btn" id="checkout" ${blocked || !accepted ? "disabled" : ""}>${t("cart.checkout")}</button>
       <p class="small">${t("cart.payInfo")}</p>
     </aside>
@@ -98,13 +105,19 @@ view.addEventListener("click", async (e) => {
     go.disabled = true;
     go.textContent = t("cart.busy");
     try {
-      const { url } = await api("/api/checkout", { method: "POST", body: JSON.stringify({ items: cart.items(), country, lang: lang() }) });
+      const { url } = await api("/api/checkout", { method: "POST", body: JSON.stringify({ items: cart.items(), country, lang: lang(), fursona }) });
       location.href = url;
     } catch (err) {
       notice = errorText(err);
       await refresh();
     }
   }
+});
+// ohne Neuaufbau, sonst verliert das Feld beim Tippen den Fokus
+view.addEventListener("input", (e) => {
+  if (e.target.id !== "fursona") return;
+  fursona = e.target.value;
+  try { sessionStorage.setItem("jj-fursona", fursona); } catch { /* egal */ }
 });
 view.addEventListener("change", (e) => {
   if (e.target.id === "country") {
