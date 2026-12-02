@@ -262,7 +262,8 @@ td .stock-input { width: 74px; height: 36px; padding: 0 8px; }
   .home-poses { --pose: clamp(186px, 15.5vw, 330px); }
   .home-poses .topbar-inner, .home-poses .pagehead.home .wrap { width: min(1180px, 100% - 2 * var(--pose)); }
   .home-poses .worlds { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
-  .home-poses .pagehead.home { position: relative; min-height: calc(var(--pose) * 1.8 - var(--header-h, 64px)); }
+  /* Mindesthöhe: obere und untere Pose übereinander (links zusammen 1,89 × --pose) dürfen sich nicht überdecken */
+  .home-poses .pagehead.home { position: relative; min-height: calc(var(--pose) * 1.92 - var(--header-h, 64px)); }
   .poses { display: block; }
   .pose { position: absolute; z-index: 21; pointer-events: none; }
   .pose img { display: block; width: 100%; }
