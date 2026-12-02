@@ -117,7 +117,7 @@ function renderHero(s) {
     </div>${poses()}</section>`;
   }
   const support = hero.querySelector("#support");
-  if (support) mountSupport(support, Boolean(hero.querySelector("#player")));
+  if (support) mountSupport(support, Boolean(hero.querySelector("#player")), world?.slug);
 }
 
 async function render() {
