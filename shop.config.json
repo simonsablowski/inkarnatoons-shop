@@ -63,6 +63,12 @@
         "src": "/media/film/01-thumbnail-animatic.mp4", "poster": "/img/film/01-thumbnail-animatic.jpg", "upload": "import/10-11/01_J&J_Thumbnail_musikRECHTE.mp4" }
     ]
   },
+  "covers": {
+    "_hinweis": "Cover rechts neben der Kachel auf der Seite einer Themenwelt, je Welt (slug) ein Bild unter public/. Die Welt mit Film braucht keins.",
+    "wild-wolf": "/img/cover/wild-wolf.webp",
+    "schwarzer-peter": "/img/cover/schwarzer-peter.webp",
+    "king-of-fools": "/img/cover/king-of-fools.webp"
+  },
   "kofi": {
     "_hinweis": "name: Name der Ko-fi-Seite (ko-fi.com/NAME). Leer = der Button erscheint als Platzhalter ohne Link. show: false blendet den Bereich ganz aus.",
     "name": "",

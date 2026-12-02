@@ -40,6 +40,7 @@ Diese Datei fasst zusammen, was beim Arbeiten an diesem Projekt wichtig ist und 
 - **Fassungen ausblenden:** Eine Fassung mit `"hidden": true` in `film.versions` erscheint nicht im Shop, etwa solange ein Upload noch läuft. Beide neuen Animatics sind seit dem 12. Oktober 2026 oben und sichtbar. Das Upload-Skript setzt abgebrochene Übertragungen fort (`import/.upload-stand.json`).
 - **Unverkäufliche Stücke:** Produkte mit Preis 0 zeigen „Not for sale“ statt Preis und lassen sich nicht in den Warenkorb legen. Gedacht für Olafs Katzen-Gag (Bild `RL_01`) in den Originalzeichnungen von Judas & Jesus.
 - **Kommt noch von Olaf und Claudia (per WeTransfer):** Fotos der King-of-Fools-Originale dauern noch.
+- **Cover auf den Weltseiten:** Wild Wolf, Schwarzer Peter und King of Fools zeigen seit IKS-028 links die Kachel und rechts ein Cover (`covers` in `shop.config.json`, Bilder in `public/img/cover/`). Der Film zu King of Fools ist angekündigt und soll das Filmplakat ersetzen.
 - **Posen auf der Startseite:** Vier Posen von Maria Magdalena rahmen seit IKS-025 den schwarzen Bereich der Startseite ein. Beim Überfahren mit der Maus erscheint die Fassung mit handgeschriebenem Satz (`public/img/posen/`, zugeschnitten aus Olafs quadratischen JPGs). Unter 1200 px Fensterbreite sind sie ausgeblendet.
 - **Ko-fi:** Der Button ist ein Platzhalter, bis der Name der Ko-fi-Seite feststeht (`kofi.name`).
 

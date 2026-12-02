@@ -86,8 +86,18 @@ function renderHero(s) {
     </div></section>`;
     mountPlayer(document.querySelector("#player"), document.querySelector("#film-note"), document.querySelector("#versions"));
     mountSupport(document.querySelector("#support"));
+  } else if (world && config().covers?.[world.slug]) {
+    // Übrige Welten: gleiche Aufteilung wie beim Film, links die Kachel, rechts das Cover
+    hero.innerHTML = `<section class="hero with-film with-cover"><div class="wrap">
+      <div class="hero-title">
+        <h1 class="sr-only">${esc(world.name)}</h1>
+        ${world.title_image || world.image ? `<img src="${esc(world.title_image || world.image)}" alt="">` : `<h2>${esc(world.name)}</h2>`}
+        <p>${esc(loc(world, "tagline"))}</p>
+      </div>
+      <div class="hero-cover"><img src="${esc(config().covers[world.slug])}" alt="${esc(world.name)}"></div>
+    </div></section>`;
   } else if (world) {
-    hero.innerHTML = `<section class="pagehead"><div class="wrap">${worldTitle(world)}<p>${esc(loc(world, "tagline"))}</p></div></section>`;
+    hero.innerHTML =`<section class="pagehead"><div class="wrap">${worldTitle(world)}<p>${esc(loc(world, "tagline"))}</p></div></section>`;
   } else {
     hero.innerHTML = `<section class="pagehead home"><div class="wrap">
       <h1 class="sr-only">${esc(brandName())}</h1>

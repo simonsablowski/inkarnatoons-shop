@@ -297,6 +297,8 @@ td .stock-input { width: 74px; height: 36px; padding: 0 8px; }
 .hero.with-film .wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 36px; align-items: center; text-align: left; }
 .hero.with-film .hero-title { text-align: center; }
 .hero.with-film .hero-title img { width: 100%; }
+.hero.with-cover p { white-space: pre-line; }
+.hero-cover img { display: block; width: auto; height: auto; max-width: 100%; max-height: min(80vh, 760px); margin: 0 auto; }
 .hero-film h2 { margin-bottom: 12px; }
 .hero .film-note { margin: 0; font-size: .95rem; font-weight: 400; max-width: none; }
 @media (max-width: 900px) { .hero.with-film .wrap { grid-template-columns: 1fr; gap: 20px; } .hero.with-film .hero-title img { width: min(420px, 88%); } }
