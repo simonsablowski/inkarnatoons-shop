@@ -44,7 +44,7 @@ Diese Datei fasst zusammen, was beim Arbeiten an diesem Projekt wichtig ist und 
 - **Film King of Fools:** seit IKS-030 rechts neben der Kachel (`films` in `shop.config.json`), Quelle `import/film/king-of-fools.mp4` (H.264, 636 × 480, 8:52, 57 MB), Upload mit `npm run film:upload -- --target online --only king-of-fools`.
 - **Fursona:** Seit IKS-031 gibt es im Warenkorb das freiwillige Feld „Dein Fursona (optional)“ für einen persönlichen Gruß. Es steht in den Bestellmails, in der Verwaltung und auf dem Packzettel, nie auf Adressaufkleber oder Rechnung.
 - **Posen auf der Startseite:** Vier Posen von Maria Magdalena rahmen seit IKS-025 den schwarzen Bereich der Startseite ein. Beim Überfahren mit der Maus erscheint die Fassung mit handgeschriebenem Satz (`public/img/posen/`, zugeschnitten aus Olafs quadratischen JPGs). Unter 1200 px Fensterbreite sind sie ausgeblendet.
-- **Ko-fi:** Der Button ist ein Platzhalter, bis der Name der Ko-fi-Seite feststeht (`kofi.name`).
+- **Ko-fi:** Seit IKS-032 führt der Button zu https://ko-fi.com/inkarnatoons (`kofi.name`) und steht auf allen Seiten der Themenwelten unter Film oder Cover.
 
 ## Noch nicht erledigt
 

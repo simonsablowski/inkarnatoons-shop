@@ -52,13 +52,16 @@ function poses() {
 new ResizeObserver(([entry]) => document.documentElement.style.setProperty("--header-h", `${entry.target.offsetHeight}px`))
   .observe(document.querySelector("#site-header"));
 
+// Kasten für die freiwillige Unterstützung, steht auf jeder Weltseite unten in der rechten Spalte
+const SUPPORT = `<div class="support" id="support"></div>`;
+
 // Rechte Spalte mit Player und Unterstützung
 const filmColumn = () => `<div class="hero-film" id="film">
         <h2>${t("film.heading")}</h2>
         <div class="versions" id="versions" role="group" aria-label="${esc(t("film.versions"))}" hidden></div>
         <div class="player" id="player"></div>
         <p class="film-note" id="film-note"></p>
-        <div class="support" id="support"></div>
+        ${SUPPORT}
       </div>`;
 
 // Übrige Welten: gleiche Aufteilung wie bei Judas & Jesus, links die Kachel, rechts Film oder Cover
@@ -98,24 +101,23 @@ function renderHero(s) {
       ${filmColumn()}
     </div></section>`;
     mountPlayer(document.querySelector("#player"), document.querySelector("#film-note"), document.querySelector("#versions"));
-    mountSupport(document.querySelector("#support"));
   } else if (world && config().films?.[world.slug]?.versions.length) {
     const film = config().films[world.slug];
     hero.innerHTML = tileHero(world, filmColumn());
     const player = document.querySelector("#player");
     if (film.aspect) player.style.aspectRatio = film.aspect;
     mountPlayer(player, document.querySelector("#film-note"), document.querySelector("#versions"), film.versions);
-    mountSupport(document.querySelector("#support"));
-  } else if (world && config().covers?.[world.slug]) {
-    hero.innerHTML = tileHero(world, `<div class="hero-cover"><img src="${esc(config().covers[world.slug])}" alt="${esc(world.name)}"></div>`);
   } else if (world) {
-    hero.innerHTML =`<section class="pagehead"><div class="wrap">${worldTitle(world)}<p>${esc(loc(world, "tagline"))}</p></div></section>`;
+    const cover = config().covers?.[world.slug];
+    hero.innerHTML = tileHero(world, `<div class="hero-cover">${cover ? `<img src="${esc(cover)}" alt="${esc(world.name)}">` : ""}${SUPPORT}</div>`);
   } else {
     hero.innerHTML = `<section class="pagehead home"><div class="wrap">
       <h1 class="sr-only">${esc(brandName())}</h1>
       <div class="worlds">${config().worlds.map(worldTile).join("")}</div>
     </div>${poses()}</section>`;
   }
+  const support = hero.querySelector("#support");
+  if (support) mountSupport(support, Boolean(hero.querySelector("#player")));
 }
 
 async function render() {

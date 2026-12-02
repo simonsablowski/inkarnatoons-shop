@@ -80,7 +80,7 @@
   },
   "kofi": {
     "_hinweis": "name: Name der Ko-fi-Seite (ko-fi.com/NAME). Leer = der Button erscheint als Platzhalter ohne Link. show: false blendet den Bereich ganz aus.",
-    "name": "",
+    "name": "inkarnatoons",
     "show": true
   },
   "payments": {
