@@ -259,6 +259,27 @@ td .stock-input { width: 74px; height: 36px; padding: 0 8px; }
 .world-tile h3 { margin: 0 0 4px; }
 .world-tile p { margin: 0 0 4px; font-size: 1rem; white-space: pre-line; }
 
+/* Vier Posen von Maria Magdalena rahmen die Startseite ein. Sie hängen an den Fensterrändern und
+   wachsen mit der Breite; Kopfzeile und Kacheln lassen ihnen links und rechts Platz.
+   Unter 1200 px reicht der Platz nicht, dort fehlen sie. */
+.poses { display: none; }
+@media (min-width: 1200px) {
+  .home-poses { --pose: clamp(186px, 15.5vw, 330px); }
+  .home-poses .topbar-inner, .home-poses .pagehead.home .wrap { width: min(1180px, 100% - 2 * var(--pose)); }
+  .home-poses .worlds { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+  .home-poses .pagehead.home { position: relative; min-height: calc(var(--pose) * 1.8 - var(--header-h, 64px)); }
+  .poses { display: block; }
+  .pose { position: absolute; z-index: 21; pointer-events: none; }
+  .pose img { display: block; width: 100%; }
+  .pose .hit { position: absolute; pointer-events: auto; }
+  .pose .say { position: absolute; inset: 0; opacity: 0; }
+  .pose .hit:hover + .say { opacity: 1; }
+  .pose-ol { left: 0; top: calc(var(--pose) * .085 - var(--header-h, 64px)); width: calc(var(--pose) * .8); }
+  .pose-or { right: 0; top: calc(var(--pose) * .09 - var(--header-h, 64px)); width: calc(var(--pose) * .827); }
+  .pose-ul { left: calc(var(--pose) * .17); bottom: calc(var(--pose) * .08); width: calc(var(--pose) * .827); }
+  .pose-ur { right: calc(var(--pose) * .16); bottom: calc(var(--pose) * .11); width: calc(var(--pose) * .634); }
+}
+
 /* Filmplayer */
 .player { position: relative; aspect-ratio: 16 / 9; background: var(--black); border: var(--line); overflow: hidden; margin: 0 0 10px; }
 .player iframe, .player video, .player .poster { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }

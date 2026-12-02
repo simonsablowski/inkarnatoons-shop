@@ -32,6 +32,27 @@ function worldTile(w) {
   </a>`;
 }
 
+// Vier Posen in den Ecken der Startseite. Die Trefferfläche (links, oben, Breite, Höhe in Prozent)
+// liegt nur auf der Figur; darüber erscheint die Fassung mit dem handgeschriebenen Satz.
+const POSES = [
+  ["ol", [32.2, 0.6, 67.1, 98.7]],
+  ["or", [0.6, 0.6, 77.6, 98.9]],
+  ["ul", [0.6, 0.6, 55.1, 98.8]],
+  ["ur", [0.8, 0.7, 98.4, 98.6]],
+];
+
+function poses() {
+  return `<div class="poses" aria-hidden="true">${POSES.map(([k, [x, y, w, h]]) => `<div class="pose pose-${k}">
+    <img src="/img/posen/mm-${k}-1.webp" alt="">
+    <span class="hit" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%"></span>
+    <img class="say" src="/img/posen/mm-${k}-2.webp" alt="">
+  </div>`).join("")}</div>`;
+}
+
+// Die oberen Posen beginnen schon neben der Kopfzeile, dafür braucht das Stylesheet ihre Höhe.
+new ResizeObserver(([entry]) => document.documentElement.style.setProperty("--header-h", `${entry.target.offsetHeight}px`))
+  .observe(document.querySelector("#site-header"));
+
 // Kopfbereich: Startseite zeigt die Themenwelten, eine Welt zeigt ihren eigenen Titel.
 // Er wird nur neu aufgebaut, wenn Welt oder Sprache wechseln, damit ein laufender Film
 // beim Filtern der Artikel nicht abbricht.
@@ -47,6 +68,7 @@ function renderHero(s) {
   if (key === heroKey) return;
   heroKey = key;
   document.body.dataset.world = world?.slug || "";
+  document.body.classList.toggle("home-poses", !world);
   if (world && world.slug === config().film.world) {
     // Judas & Jesus: Titelkarte und daneben der Film zum Ansehen
     hero.innerHTML = `<section class="hero with-film"><div class="wrap">
@@ -71,7 +93,7 @@ function renderHero(s) {
     hero.innerHTML = `<section class="pagehead home"><div class="wrap">
       <h1 class="sr-only">${esc(brandName())}</h1>
       <div class="worlds">${config().worlds.map(worldTile).join("")}</div>
-    </div></section>`;
+    </div>${poses()}</section>`;
   }
 }
 
