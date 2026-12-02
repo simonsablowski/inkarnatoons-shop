@@ -84,9 +84,13 @@ export function parseVariants(raw) {
   return { variants: out };
 }
 
+// Motive, die nie in den Shop kommen (siehe CLAUDE.md, „Feste Regeln“): nach Bildname oder Adresse des Produkts.
+const BLOCKED_IMAGES = new Set(["mm_01", "mm_02", "jj_bg_10"]);
+const BLOCKED_SLUGS = new Set(["mm-snapshot-toilet", "mm-wanna-be-cool", "ruff-sketch-judas-room"]);
+
 // Produktarten der Vorlage und die Kategorien, die es im Shop dafür schon gibt
 const KIND_TO_CATEGORY = {
-  "dvd / film": "film", "originalzeichnung": "originale", "t-shirt": "shirts", "spiel": "spiele",
+  "dvd / film": "film", "originalzeichnung": "originale", "original concept art": "originale", "original production drawing": "originale", "t-shirt": "shirts", "spiel": "spiele",
   "poster / druck": "poster", "postkarten": "postkarten", "buch / heft": "buecher", "sonstiges": "sonstiges",
 };
 const COLUMNS = {
@@ -174,6 +178,9 @@ function readProducts(text) {
     if (!p.desc_de && !p.desc_en) p.warnings.push("Beschreibung fehlt");
     p.imageNames = get(row, "images").split(/[;\n]+/).map((s) => s.trim()).filter(Boolean);
     if (!p.imageNames.length) p.warnings.push("keine Bilder angegeben");
+    if (BLOCKED_SLUGS.has(p.slug) || p.imageNames.some((n) => BLOCKED_IMAGES.has(basename(n, extname(n)).toLowerCase()))) {
+      p.errors.push("ausgeschlossenes Motiv, wird nicht importiert");
+    }
     products.push(p);
   });
   return products;
