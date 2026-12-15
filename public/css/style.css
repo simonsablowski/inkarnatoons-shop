@@ -281,8 +281,7 @@ td .stock-input { width: 74px; height: 36px; padding: 0 8px; }
   .pose-ur { right: calc(var(--pose) * .16); bottom: calc(var(--pose) * .11); width: calc(var(--pose) * .634); }
 }
 
-/* Widerrufsfunktion: in der Fußzeile jeder Seite hervorgehoben */
-.footer .withdraw-link { border: var(--line); padding: 8px 14px; font-weight: 700; text-decoration: none; }
+/* Widerrufsfunktion: in der Fußzeile jeder Seite als erster Link, im Stil der übrigen Links (.withdraw-link ohne eigene Gestaltung) */
 .withdraw-form { display: grid; gap: 18px; max-width: 620px; }
 .withdraw-form input, .withdraw-form textarea { width: 100%; }
 .withdraw-form small { display: block; margin-top: 4px; }
