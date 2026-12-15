@@ -7,6 +7,7 @@
     "predev": "node ./node_modules/wrangler/bin/wrangler.js d1 migrations apply judas-jesus-shop --local",
     "dev": "node ./node_modules/wrangler/bin/wrangler.js pages dev",
     "db:local": "node ./node_modules/wrangler/bin/wrangler.js d1 migrations apply judas-jesus-shop --local",
+    "db:backup": "node ./scripts/backup-db.mjs",
     "db:remote": "node ./node_modules/wrangler/bin/wrangler.js d1 migrations apply judas-jesus-shop --remote",
     "seed:local": "node ./node_modules/wrangler/bin/wrangler.js d1 execute judas-jesus-shop --local --file=seed/demo.sql",
     "seed:remote": "node ./node_modules/wrangler/bin/wrangler.js d1 execute judas-jesus-shop --remote --yes --file=seed/demo.sql",

@@ -27,7 +27,9 @@ export async function onRequestGet({ env }) {
     freeShippingFromCents: config.shipping.freeShippingFromCents,
     countries: COUNTRIES,
     packagingWeightG: config.shipping.packagingWeightG || 0,
-    zones: config.shipping.zones.map((z) => ({ id: z.id, name: z.name, countries: z.countries, rates: z.rates })),
+    zones: config.shipping.zones
+      .map((z) => ({ id: z.id, name: z.name, countries: Array.isArray(z.countries) ? z.countries.filter((c) => COUNTRIES.includes(c)) : z.countries, rates: z.rates }))
+      .filter((z) => (Array.isArray(z.countries) ? z.countries.length > 0 : !config.shipping.servedCountries?.length)),
     categories: await listCategories(env.DB),
   });
 }

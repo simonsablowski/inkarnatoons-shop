@@ -12,6 +12,9 @@ import/bilder/*
 *.mp4
 *.mov
 
+# Sicherungen der Datenbank (npm run db:backup)
+backups/
+
 # Systemdateien
 .DS_Store
 Thumbs.db

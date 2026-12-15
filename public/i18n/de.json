@@ -49,7 +49,7 @@
   "cart.shippingPending": "Lieferland wählen",
   "cart.total": "Gesamt",
   "cart.vat": "Alle Preise inkl. MwSt.",
-  "cart.customs": "Bei Lieferungen in Länder außerhalb der EU können Zölle und Einfuhrabgaben anfallen. Diese zahlst du bei der Zustellung.",
+  "cart.customs": "Bei Lieferungen in die USA können Zölle, Einfuhrabgaben und Bearbeitungsgebühren des Zustellers anfallen. Diese sind nicht im Preis enthalten, du zahlst sie bei der Zustellung.",
   "cart.terms": "Ich habe die {terms} und die {withdrawal} gelesen und bin einverstanden.",
   "cart.termsLink": "AGB",
   "cart.withdrawalLink": "Widerrufsbelehrung",

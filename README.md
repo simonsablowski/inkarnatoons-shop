@@ -93,6 +93,16 @@ Der Shop ist bewusst sachlich und flächig gehalten, oben schwarz und unten wei�
 - **Bilder der Themenwelten:** in der Verwaltung unter „Themenwelten & Kategorien“ je Welt zwei Plätze: Kachel (Bild auf der Startseite) und Schriftzug (gezeichneter Titel, ersetzt den Namen als Text).
 - **Großansicht:** Auf der Produktseite öffnet ein Klick auf das Bild die Großansicht. Ein weiterer Klick holt die angeklickte Stelle nah heran, bei hoch aufgelösten Bildern bis zur vollen Auflösung. Für gute Detailansichten Bilder mit etwa 2500 bis 3000 Pixeln an der langen Seite hochladen (höchstens 8 MB). Mehrere Bilder je Produkt sind möglich, etwa eine zusätzliche Nahaufnahme.
 
+## Datenbank sichern
+
+Da die Produkte in der Verwaltung gepflegt werden, ist die Datenbank bei Cloudflare die einzige Kopie. Eine Sicherung mit Produkten, Bestellungen und Widerrufen entsteht mit
+
+```
+npm run db:backup
+```
+
+Die Datei liegt danach in `backups/` (nicht im Repository), die letzten 30 bleiben erhalten. Dazu muss `wrangler` bei Cloudflare angemeldet sein (`npm run wrangler -- login`). Zurückspielen geht mit `wrangler d1 execute judas-jesus-shop --remote --file=backups/DATEI.sql` in eine leere Datenbank. Bilder und Videos liegen im R2-Speicher und sind nicht enthalten. Cloudflare selbst kann die Datenbank außerdem einige Tage zurücksetzen (Time Travel).
+
 ## Produktliste aus Google Sheets übernehmen
 
 > Hinweis: Im Online-Shop werden die Produkte jetzt in der Verwaltung gepflegt. Der Import in den Online-Shop bricht ab, solange in `shop.config.json` unter `import` der Eintrag `sourceOfTruth` auf `admin` steht. Mit `--force` lässt er sich trotzdem erzwingen, dabei gehen Änderungen aus der Verwaltung verloren.

@@ -49,7 +49,7 @@
   "cart.shippingPending": "Choose a delivery country",
   "cart.total": "Total",
   "cart.vat": "All prices include VAT.",
-  "cart.customs": "For deliveries to countries outside the EU, customs duties and import taxes may apply. You pay these on delivery.",
+  "cart.customs": "For deliveries to the USA, customs duties, import taxes and handling fees charged by the carrier may apply. They are not included in the price, you pay them on delivery.",
   "cart.terms": "I have read and accept the {terms} and the {withdrawal}.",
   "cart.termsLink": "terms and conditions",
   "cart.withdrawalLink": "cancellation policy",
