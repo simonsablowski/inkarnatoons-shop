@@ -14,7 +14,8 @@ const ALL = (
 ).split(" ");
 
 const excluded = new Set(config.shipping.excludedCountries || []);
-export const COUNTRIES = ALL.filter((c) => !excluded.has(c));
+const served = config.shipping.servedCountries?.length ? new Set(config.shipping.servedCountries) : null;
+export const COUNTRIES = ALL.filter((c) => !excluded.has(c) && (!served || served.has(c)));
 const COUNTRY_SET = new Set(COUNTRIES);
 export const isCountry = (c) => typeof c === "string" && COUNTRY_SET.has(c);
 export const lang = (l) => (config.languages.includes(l) ? l : "en");

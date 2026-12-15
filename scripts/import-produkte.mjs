@@ -8,6 +8,7 @@
 //   --file liste.csv     statt Google Sheets eine CSV-Datei lesen (in Sheets: Datei → Herunterladen → CSV, Blatt „Produkte“)
 //   --stock             bei schon vorhandenen Produkten auch den Bestand aus der Liste übernehmen (sonst bleibt er, wie er ist)
 //   --replace-images          bei schon vorhandenen Produkten die Bilder ersetzen (sonst werden nur Produkte ohne Bilder bestückt)
+//   --force             schreibt auch dann in den Online-Shop, wenn dort die Verwaltung die Quelle ist (import.sourceOfTruth)
 //   --delete-others     Produkte löschen, die nicht in der Liste stehen (z. B. die Platzhalter)
 //
 // Mit der Spalte „Adresse“ behält ein umbenanntes Produkt seine bisherige Adresse.
@@ -24,12 +25,17 @@ const settings = config.import || {};
 const argv = process.argv.slice(2);
 const flag = (name) => argv.includes(`--${name}`);
 const option = (name) => (argv.includes(`--${name}`) ? argv[argv.indexOf(`--${name}`) + 1] : null);
-const KNOWN = ["write", "target", "file", "stock", "replace-images", "delete-others"];
+const KNOWN = ["write", "target", "file", "stock", "replace-images", "delete-others", "force"];
 const unknown = argv.filter((a) => a.startsWith("--") && !KNOWN.includes(a.slice(2)));
 if (unknown.length) { console.error(`Unbekannter Schalter: ${unknown.join(", ")}. Erlaubt sind: ${KNOWN.map((k) => "--" + k).join(", ")}`); process.exit(1); }
 if (option("target") && !["local", "online"].includes(option("target"))) { console.error("--target erwartet local oder online."); process.exit(1); }
 const WRITE = flag("write");
 const TARGET = option("target") === "online" ? "online" : "local";
+// Wird der Shop in der Verwaltung gepflegt, würde ein Import dort Preise, Texte, Sichtbarkeit und Bilder zurücksetzen.
+if (settings.sourceOfTruth === "admin" && WRITE && TARGET === "online" && !flag("force")) {
+  console.error("Abgebrochen: Die Produkte werden in der Verwaltung gepflegt (shop.config.json, import.sourceOfTruth). Ein Import würde dort geänderte Preise, Texte, Sichtbarkeit und zensierte Bilder überschreiben.\nOhne --write gibt es weiterhin einen Probelauf. Wer das wirklich will, hängt --force an.");
+  process.exit(1);
+}
 
 // ---------- Hilfen ----------
 export function slugify(s) {

@@ -92,6 +92,8 @@
   },
   "shipping": {
     "_hinweis": "Vorschlag auf Basis der DHL-Preise für Privatkunden mit Online-Frankierung (dhl.de, abgerufen am 3.10.2026): DHL Paket 2 kg, 5 kg, 10 kg und 20 kg je Zone. Preise in Cent. maxWeightG ist das Gesamtgewicht des Warenkorbs inklusive Verpackung in Gramm. Die Zuordnung der Länder zu den Zonen 5 bis 8 folgt den Regionen der DHL-Zonen und sollte vor dem Start mit der DHL-Länderliste abgeglichen werden.",
+    "servedCountries": ["DE", "US"],
+    "_hinweis_servedCountries": "Nur diese Länder lassen sich als Lieferland wählen. Leer = alle Länder der Zonen außer excludedCountries. Die Zonen darunter bleiben als Tarifvorlage stehen.",
     "carrier": "DHL Paket",
     "packagingWeightG": 150,
     "freeShippingFromCents": null,
@@ -466,6 +468,8 @@
     ]
   },
   "import": {
+    "sourceOfTruth": "admin",
+    "_hinweis_sourceOfTruth": "admin: Produkte werden in der Verwaltung gepflegt, der Import schreibt dann nicht mehr in den Online-Shop, außer mit --force. Entfernen, wenn die Liste wieder die Quelle sein soll.",
     "_hinweis": "Produktliste in Google Sheets für „npm run import“. sheetGid: Blattnummer aus der Adresse des Blatts (…#gid=123), leer = automatisch suchen. imageDir: Ordner mit den Produktbildern.",
     "sheetId": "1yTh_MBFnuEOPbe3ZVRmRbhyZaX_nJJTuqW5K0qdHrR4",
     "sheetName": "Produkte",

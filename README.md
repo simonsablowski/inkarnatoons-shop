@@ -95,6 +95,8 @@ Der Shop ist bewusst sachlich und flächig gehalten, oben schwarz und unten wei�
 
 ## Produktliste aus Google Sheets übernehmen
 
+> Hinweis: Im Online-Shop werden die Produkte jetzt in der Verwaltung gepflegt. Der Import in den Online-Shop bricht ab, solange in `shop.config.json` unter `import` der Eintrag `sourceOfTruth` auf `admin` steht. Mit `--force` lässt er sich trotzdem erzwingen, dabei gehen Änderungen aus der Verwaltung verloren.
+
 Die Produktliste liegt in Google Sheets (Blatt „Produkte“, Aufbau wie in der Vorlage). Welche Tabelle gelesen wird, steht in `shop.config.json` unter `import`. Die Tabelle muss für „Jeder, der über den Link verfügt“ lesbar sein. Die Produktbilder liegen im Ordner `import/bilder`, ihre Dateinamen stehen in der Spalte „Bilddateien“.
 
 ```
