@@ -22,6 +22,7 @@ export async function onRequestGet({ env }) {
     kofi: { name: config.kofi?.name || "", show: config.kofi?.show !== false },
     worlds: await listWorlds(env.DB),
     currency: config.currency,
+    shippingNotice: config.shippingNotice && Date.now() < Date.parse(config.shippingNotice.until) ? { de: config.shippingNotice.de, en: config.shippingNotice.en } : null,
     languages: config.languages,
     paymentMethods: config.payments.methods,
     freeShippingFromCents: config.shipping.freeShippingFromCents,

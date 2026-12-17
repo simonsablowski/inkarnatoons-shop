@@ -75,6 +75,7 @@ function render() {
       </dl>
       ${ship && !ship.ok ? `<p class="notice error">${t(`error.${ship.error}`)}</p>` : ""}
       <p class="small">${t("cart.vat")}${outsideEu ? ` ${t("cart.customs")}` : ""}</p>
+      ${config().shippingNotice ? `<p class="notice">${esc(config().shippingNotice[lang() === "de" ? "de" : "en"])}</p>` : ""}
       <label class="check"><input type="checkbox" id="terms"${accepted ? " checked" : ""}><span style="font-weight:400">${t("cart.terms", {
         terms: `<a href="/legal.html#agb" target="_blank">${t("cart.termsLink")}</a>`,
         withdrawal: `<a href="/legal.html#widerruf" target="_blank">${t("cart.withdrawalLink")}</a>`,

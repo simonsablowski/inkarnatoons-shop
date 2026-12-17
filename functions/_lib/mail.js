@@ -90,11 +90,17 @@ function invoiceLink(env, order, t) {
   return `<p style="margin:24px 0"><a href="${env.PUBLIC_URL}/print.html?order=${order.id}&t=${order.token}&doc=invoice" style="display:inline-block;border:2px solid #000000;color:#000000;padding:10px 18px;font-weight:bold;text-decoration:none">${t.invoice}</a></p>`;
 }
 
+function shippingNotice(order, l) {
+  const n = config.shippingNotice;
+  if (!n || !(Date.parse(order.created_at) < Date.parse(n.until))) return "";
+  return `<p><strong>${e(n[l])}</strong></p>`;
+}
+
 export function sendOrderConfirmation(env, order) {
   const l = order.language === "de" ? "de" : "en";
   const t = T[l];
   const addr = addressLines(order).map(e).join("<br>");
-  const html = layout(env, l, `<p>${e(t.hello(order.customer_name))}</p><p>${t.confirmIntro}</p>
+  const html = layout(env, l, `<p>${e(t.hello(order.customer_name))}</p><p>${t.confirmIntro}</p>${shippingNotice(order, l)}
     <p><strong>${t.order}:</strong> ${e(order.id)}${order.fursona ? `<br><strong>${t.fursona}:</strong> ${e(order.fursona)}` : ""}</p>
     ${itemsTable(order, t, l)}
     ${addr ? `<p><strong>${t.shipTo}</strong><br>${addr}</p>` : ""}

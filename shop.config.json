@@ -90,6 +90,12 @@
     ],
     "holdMinutes": 31
   },
+  "shippingNotice": {
+    "_hinweis": "Befristeter Hinweis im Warenkorb und in der Bestellbestätigung für Bestellungen, die vor dem Zeitpunkt in until eingehen. Danach verschwindet er von selbst.",
+    "until": "2027-01-01T00:00:00+01:00",
+    "de": "Bestellungen aus 2026 verschicken wir ab Anfang Januar 2027.",
+    "en": "Orders placed in 2026 will ship from early January 2027."
+  },
   "shipping": {
     "_hinweis": "Vorschlag auf Basis der DHL-Preise für Privatkunden mit Online-Frankierung (dhl.de, abgerufen am 3.10.2026, am 15.12.2026 mit den Portotabellen von paketda.de für DE und USA abgeglichen; 2 kg in die USA nur als Päckchen M mit 22,49 € belegt, hier steht der höhere Paketpreis. Achtung: Privatkunden dürfen seit 29.08.2025 keine Handelsware mit DHL Paket in die USA schicken, dafür ist ein Geschäftskundenvertrag nötig, dessen Preise abweichen können. Zum 1.1.2027 ändern sich Tarife): DHL Paket 2 kg, 5 kg, 10 kg und 20 kg je Zone. Preise in Cent. maxWeightG ist das Gesamtgewicht des Warenkorbs inklusive Verpackung in Gramm. Die Zuordnung der Länder zu den Zonen 5 bis 8 folgt den Regionen der DHL-Zonen und sollte vor dem Start mit der DHL-Länderliste abgeglichen werden.",
     "servedCountries": ["DE", "US"],
