@@ -51,7 +51,6 @@ export async function createCheckoutSession(env, order, lines, expiresAt) {
         },
       },
     },
-    phone_number_collection: { enabled: true },
     metadata: { order_id: order.id },
     payment_intent_data: { metadata: { order_id: order.id }, description: `${config.shopName} ${order.id}` },
     custom_text: { submit: { message: SUBMIT_NOTE[l] } },
