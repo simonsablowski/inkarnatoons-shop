@@ -50,7 +50,7 @@ function addressLines(order) {
   let a = null;
   try { a = order.shipping_address ? JSON.parse(order.shipping_address) : null; } catch { /* leer */ }
   if (!a) return [];
-  return [order.customer_name, a.line1, a.line2, [a.postal_code, a.city].filter(Boolean).join(" "), a.state, a.country].filter(Boolean);
+  return [order.customer_name, a.line1, a.line2, [a.postal_code, a.city].filter(Boolean).join(" "), a.country === "DE" ? null : a.state, a.country].filter(Boolean);
 }
 
 // Gestaltung wie im Shop: Schwarz, Weiß und das eine Rot, keine Rundungen, keine Schatten.

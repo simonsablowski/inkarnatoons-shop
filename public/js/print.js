@@ -29,7 +29,7 @@ function addressLines(order, l) {
   try { a = order.shipping_address ? JSON.parse(order.shipping_address) : null; } catch { /* leer */ }
   if (!a) return { lines: [order.customer_name || ""], country: order.country };
   const country = a.country || order.country;
-  return { lines: [order.customer_name, a.line1, a.line2, [a.postal_code, a.city].filter(Boolean).join(" "), a.state].filter(Boolean), country };
+  return { lines: [order.customer_name, a.line1, a.line2, [a.postal_code, a.city].filter(Boolean).join(" "), a.country === "DE" ? null : a.state].filter(Boolean), country };
 }
 // Ländername für die Anschrift: im Inland weglassen, sonst ausgeschrieben
 function countryLine(code, locale) {

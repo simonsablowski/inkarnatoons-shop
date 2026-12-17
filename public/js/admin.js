@@ -187,7 +187,7 @@ $("#tab-products").addEventListener("change", async (e) => {
 function address(o) {
   let a = null;
   try { a = o.shipping_address ? JSON.parse(o.shipping_address) : null; } catch { /* leer */ }
-  const lines = a ? [o.customer_name, a.line1, a.line2, [a.postal_code, a.city].filter(Boolean).join(" "), a.state, a.country] : [o.country];
+  const lines = a ? [o.customer_name, a.line1, a.line2, [a.postal_code, a.city].filter(Boolean).join(" "), a.country === "DE" ? null : a.state, a.country] : [o.country];
   return lines.filter(Boolean).map(esc).join("<br>") + (o.email ? `<br><a href="mailto:${esc(o.email)}">${esc(o.email)}</a>` : "") + (o.phone ? `<br>${esc(o.phone)}` : "");
 }
 
