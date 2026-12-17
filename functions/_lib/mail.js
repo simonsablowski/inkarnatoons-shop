@@ -29,7 +29,7 @@ const T = {
     tracking: "Sendungsnummer",
     order: "Bestellnummer", subtotal: "Zwischensumme", shipping: "Versand", total: "Gesamt", shipTo: "Lieferadresse", fursona: "Dein Fursona",
     customs: "Bei Lieferungen in Länder außerhalb der EU können Zölle und Einfuhrabgaben anfallen. Diese trägt die Empfängerin oder der Empfänger.",
-    link: "Bestellübersicht ansehen", questions: "Bei Fragen antworte einfach auf diese E-Mail.",
+    link: "Bestellübersicht ansehen", invoice: "Rechnung ansehen", questions: "Bei Fragen antworte einfach auf diese E-Mail.",
   },
   en: {
     confirmSubject: (id) => `Your order ${id} at the ${config.shopName}`,
@@ -40,7 +40,7 @@ const T = {
     tracking: "Tracking number",
     order: "Order number", subtotal: "Subtotal", shipping: "Shipping", total: "Total", shipTo: "Delivery address", fursona: "Your fursona",
     customs: "For deliveries to countries outside the EU, customs duties and import taxes may apply. These are paid by the recipient.",
-    link: "View order summary", questions: "If you have questions, reply to this email.",
+    link: "View order summary", invoice: "View invoice", questions: "If you have questions, reply to this email.",
   },
 };
 
@@ -85,6 +85,11 @@ function orderLink(env, order, t, l) {
   return `<p style="margin:24px 0"><a href="${env.PUBLIC_URL}/success.html?order=${order.id}&t=${order.token}&lang=${l}" style="display:inline-block;background:${RED};color:#ffffff;padding:12px 20px;font-weight:bold;text-decoration:none">${t.link}</a></p>`;
 }
 
+function invoiceLink(env, order, t) {
+  if (!order.invoice_number) return "";
+  return `<p style="margin:24px 0"><a href="${env.PUBLIC_URL}/print.html?order=${order.id}&t=${order.token}&doc=invoice" style="display:inline-block;border:2px solid #000000;color:#000000;padding:10px 18px;font-weight:bold;text-decoration:none">${t.invoice}</a></p>`;
+}
+
 export function sendOrderConfirmation(env, order) {
   const l = order.language === "de" ? "de" : "en";
   const t = T[l];
@@ -94,7 +99,7 @@ export function sendOrderConfirmation(env, order) {
     ${itemsTable(order, t, l)}
     ${addr ? `<p><strong>${t.shipTo}</strong><br>${addr}</p>` : ""}
     ${order.shipping_zone === "de" || order.shipping_zone === "eu" ? "" : `<p style="font-size:13px">${t.customs}</p>`}
-    ${orderLink(env, order, t, l)}<p>${t.questions}</p>${cancellationHtml(l)}`);
+    ${orderLink(env, order, t, l)}${invoiceLink(env, order, t)}<p>${t.questions}</p>${cancellationHtml(l)}`);
   return send(env, { to: order.email, subject: t.confirmSubject(order.id), html, replyTo: env.SHOP_EMAIL });
 }
 

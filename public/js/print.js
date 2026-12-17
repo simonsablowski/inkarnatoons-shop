@@ -1,7 +1,9 @@
 // Druckansicht für Rechnung, Adressaufkleber und Packzettel. Aufruf aus der Verwaltung:
 //   /print.html?order=JJ-ABC123&doc=invoice   oder   &doc=label   oder   &doc=slip
+// Mit &t=token (Link in der Bestellbestätigung) öffnet sie ohne Anmeldung nur die Rechnung dieser Bestellung.
 const params = new URLSearchParams(location.search);
-const kind = ["label", "slip"].includes(params.get("doc")) ? params.get("doc") : "invoice";
+const customer = params.get("t") || "";
+const kind = !customer && ["label", "slip"].includes(params.get("doc")) ? params.get("doc") : "invoice";
 let token = "";
 try { token = sessionStorage.getItem("jj-admin") || ""; } catch { /* egal */ }
 
@@ -119,7 +121,10 @@ function renderSlip({ order }) {
 async function main() {
   const doc = document.querySelector("#doc");
   try {
-    const res = await fetch(`/api/admin/orders/${encodeURIComponent(params.get("order") || "")}`, { headers: { authorization: `Bearer ${token}` } });
+    const id = encodeURIComponent(params.get("order") || "");
+    const res = customer
+      ? await fetch(`/api/orders/${id}?t=${encodeURIComponent(customer)}&doc=invoice`)
+      : await fetch(`/api/admin/orders/${id}`, { headers: { authorization: `Bearer ${token}` } });
     const data = await res.json();
     if (!res.ok || !data.ok) throw new Error(data.error || res.status);
     if (kind === "invoice") {
@@ -127,7 +132,9 @@ async function main() {
       style.textContent = "@page { size: A4; margin: 0; }";
       document.head.append(style);
       doc.innerHTML = renderInvoice(data);
-      document.querySelector("#hint").textContent = "Im Druckdialog „Als PDF speichern“ wählen, um die Rechnung als Datei abzulegen.";
+      const en = customer && data.order.language !== "de";
+      if (en) { document.documentElement.lang = "en"; document.querySelector("#print").textContent = "Print or save as PDF"; }
+      document.querySelector("#hint").textContent = en ? "Choose “Save as PDF” in the print dialog to keep the invoice as a file." : "Im Druckdialog „Als PDF speichern“ wählen, um die Rechnung als Datei abzulegen.";
     } else if (kind === "slip") {
       doc.innerHTML = renderSlip(data);
       document.querySelector("#hint").textContent = "Packzettel im Format A5. Er kann dem Paket beiliegen oder beim Schreiben des Grußes helfen.";
@@ -136,6 +143,11 @@ async function main() {
       document.querySelector("#hint").textContent = `Etikett ${data.label.widthMm} × ${data.label.heightMm} mm. Im Druckdialog den Etikettendrucker und „Tatsächliche Größe“ wählen.`;
     }
   } catch (err) {
+    if (customer) {
+      document.querySelector(".toolbar").hidden = true;
+      doc.innerHTML = '<p class="error">Die Rechnung ist über diesen Link nicht verfügbar. Bei Fragen schreib uns an shop@inkarnatoons.com.<br><br>The invoice is not available via this link. If you have questions, write to shop@inkarnatoons.com.</p>';
+      return;
+    }
     doc.innerHTML = `<p class="error">${err.message === "unauthorized" || !token ? "Bitte zuerst in der Verwaltung anmelden und die Seite von dort öffnen." : "Die Bestellung konnte nicht geladen werden."}</p>`;
   }
 }
