@@ -46,7 +46,7 @@ export async function priceCart(db, items, country, language = "de") {
     else if (r.stock < it.qty) issues.push({ variantId: it.variantId, code: "not_enough", available: r.stock });
     const line = {
       variantId: r.variant_id, productId: r.product_id, slug: r.slug, sku: r.sku,
-      name: l === "de" ? r.name_de : r.name_en, variantLabel: r.label, image: r.image,
+      name: r.name_en || r.name_de, variantLabel: r.label, image: r.image,
       qty: it.qty, unitCents: r.price_cents, totalCents: r.price_cents * it.qty, maxQty: Math.min(r.stock, MAX_QTY),
     };
     lines.push(line);

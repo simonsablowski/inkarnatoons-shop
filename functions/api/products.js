@@ -16,7 +16,7 @@ export async function onRequestGet({ request, env }) {
   return json({
     ok: true,
     products: rows.map((r) => ({
-      slug: r.slug, world: r.world, category: r.category, name_de: r.name_de, name_en: r.name_en, priceCents: r.price_cents,
+      slug: r.slug, world: r.world, category: r.category, name_de: r.name_en || r.name_de, name_en: r.name_en || r.name_de, priceCents: r.price_cents,
       isUnique: !!r.is_unique, image: r.image, hasOptions: r.variant_count > 1, stock: publicStock(r.stock),
     })),
   });

@@ -45,10 +45,10 @@ async function loadProducts() {
   const catName = Object.fromEntries(categories.map((c) => [c.slug, c.name_de]));
   $("#product-rows").innerHTML = data.products.map((p) => `<tr>
       <td>${p.image ? `<img src="${esc(p.image)}" alt="">` : ""}</td>
-      <td><strong>${esc(p.name_de)}</strong><br><span class="small">/${esc(p.slug)}${p.is_unique ? " · Einzelstück" : ""}</span></td>
+      <td><strong>${esc(p.name_en || p.name_de)}</strong><br><span class="small">/${esc(p.slug)}${p.is_unique ? " · Einzelstück" : ""}</span></td>
       <td>${esc(worldName[p.world] || p.world)}<br><span class="small">${esc(catName[p.category] || p.category)}</span></td>
       <td>${money(p.price_cents)}</td>
-      <td>${p.variants.map((v) => `<div class="variant-stock">${p.variants.length > 1 ? `<span>${esc(v.label)}</span>` : ""}<input type="number" class="stock-input" min="0" value="${v.stock}" data-product="${p.id}" data-variant="${v.id}" aria-label="Bestand ${esc(p.name_de)} ${esc(v.label)}"></div>`).join("")}</td>
+      <td>${p.variants.map((v) => `<div class="variant-stock">${p.variants.length > 1 ? `<span>${esc(v.label)}</span>` : ""}<input type="number" class="stock-input" min="0" value="${v.stock}" data-product="${p.id}" data-variant="${v.id}" aria-label="Bestand ${esc(p.name_en || p.name_de)} ${esc(v.label)}"></div>`).join("")}</td>
       <td>${p.active ? "ja" : "<strong>Entwurf</strong>"}</td>
       <td><button type="button" class="btn secondary small-btn" data-edit="${p.id}">Bearbeiten</button></td>
     </tr>`).join("") || `<tr><td colspan="7">Noch keine Produkte.</td></tr>`;
@@ -72,8 +72,8 @@ function openEditor(p) {
   ed.innerHTML = `<form class="editor" id="product-form" data-id="${p.id ?? ""}">
     <h2>${p.id ? "Produkt bearbeiten" : "Neues Produkt"}</h2>
     <div class="row">
-      <label><span>Name (Deutsch)</span><input type="text" name="name_de" value="${esc(p.name_de)}" required></label>
-      <label><span>Name (Englisch)</span><input type="text" name="name_en" value="${esc(p.name_en)}"></label>
+      <label><span>Name (Englisch)</span><input type="text" name="name_en" value="${esc(p.name_en || p.name_de)}" required></label>
+      <input type="hidden" name="name_de" value="${esc(p.name_de)}">
     </div>
     <div class="row">
       <label><span>Produktwelt</span><select name="world">${worlds.map((w) => `<option value="${w.slug}"${w.slug === p.world ? " selected" : ""}>${esc(w.name)}</option>`).join("")}</select></label>
@@ -82,8 +82,9 @@ function openEditor(p) {
       <label><span>Gewicht in Gramm (für den Versand)</span><input type="number" name="weight_g" min="0" step="1" value="${p.weight_g}" required></label>
       <label><span>Position in der Übersicht</span><input type="number" name="sort" min="0" step="1" value="${p.sort}"></label>
     </div>
-    <label><span>Beschreibung (Deutsch)</span><textarea name="desc_de">${esc(p.desc_de)}</textarea></label>
-    <label><span>Beschreibung (Englisch)</span><textarea name="desc_en">${esc(p.desc_en)}</textarea></label>
+    <label><span>Beschreibung (Englisch)</span><textarea name="desc_en">${esc(p.desc_en || p.desc_de)}</textarea></label>
+    <input type="hidden" name="desc_de" value="${esc(p.desc_de)}">
+    <p class="small">Name und Beschreibung gelten für beide Sprachen des Shops. Größen bitte in Zoll und cm angeben, zum Beispiel: Size: 29.7 × 21 cm (11.7 × 8.3 in).</p>
     <div>
       <span style="font-weight:600">Varianten und Bestand</span>
       <div id="variants" style="margin-top:8px">${p.variants.map(variantRow).join("")}</div>

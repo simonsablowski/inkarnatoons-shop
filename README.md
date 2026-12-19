@@ -127,7 +127,7 @@ Der Probelauf listet jede Zeile mit Fehlern (✗, die Zeile wird übersprungen) 
 
 „Zum Start dabei?“ = nein legt das Produkt als Entwurf an, es ist dann im Shop nicht sichtbar.
 
-Name und Beschreibung dürfen in nur einer Sprache ausgefüllt sein, zum Beispiel nur auf Englisch. Der Text gilt dann für beide Sprachen des Shops. Die Adresse eines Produkts richtet sich nach dem englischen Namen, ersatzweise nach dem deutschen.
+Seit Dezember 2026 pflegt die Verwaltung Name und Beschreibung nur noch auf Englisch (IKS-045), der Text gilt für beide Sprachen des Shops, ein früherer deutscher Text bleibt unverändert in der Datenbank. Früher durften Name und Beschreibung in nur einer Sprache ausgefüllt sein, zum Beispiel nur auf Englisch. Der Text gilt dann für beide Sprachen des Shops. Die Adresse eines Produkts richtet sich nach dem englischen Namen, ersatzweise nach dem deutschen.
 
 ## Rechnung, Adressaufkleber und Film
 

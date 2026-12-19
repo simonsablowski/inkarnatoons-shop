@@ -20,9 +20,9 @@ const int = (v, min = 0, max = 100000000) => {
 export async function readProduct(request, env) {
   const b = await request.json().catch(() => null);
   if (!b) return { error: "invalid_body" };
-  const name_de = clean(b.name_de, 200);
-  const name_en = clean(b.name_en, 200) || name_de;
-  if (!name_de) return { error: "name_required" };
+  const name_en = clean(b.name_en, 200) || clean(b.name_de, 200);
+  const name_de = clean(b.name_de, 200) || name_en;
+  if (!name_en) return { error: "name_required" };
   const slug = slugify(b.slug || name_de);
   if (!slug) return { error: "slug_required" };
   const category = clean(b.category, 60);
